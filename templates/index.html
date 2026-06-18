@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three</title>
+  <style>
+     #search{
+       position:fixed;
+       top:0;
+       z-index:9999;
+       left:50%;
+       transform:translate(-50%, 0);
+       display:flex;
+       justify-content:center;
+       align-item:center;
+       width:100%;
+       height:80px;
+       border-bottom: 2px solid black;
+       gap: 15px;
+       background-color: white;
+     }
+     #search input{
+       width:80%;
+       margin-top: 20px;
+       height: 30px;
+       border:none;
+       box-shadow:0 5px 5px 0  rgba(0,0,0, 0.4);
+       background:white;
+       border-radius: 15px;
+       border-top: 0.5px solid rgba(0,0,0, 0.2);
+       padding: 5px;
+       font-size: 18px;
+     }
+     #search input:focus{
+      
+       outline: none;
+     }
+
+     #search button{
+       background:rgb(98,255,230);
+       border-radius:50%;
+       width:35px;
+       height:35px;
+       text-align:center;
+       border: none;
+       color: white;
+       font-weight: bolder;
+       margin-top: 20px;
+
+     }
+
+     .number_container{
+       width: 30px; 
+       height: 30px;
+       border-radius: 50%;
+       background-color: white; 
+       border: 2px solid black;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       text-align: center; margin-top: 10px;
+       
+     }
+     .number_container.first{
+       background-color: red;
+       color: white;
+     }
+     .number_container.second-child.right{
+       background-color: orange;
+       color: white;
+       left: 10px;
+       top: 20px;
+       position: absolute;
+     }
+     .number_container.second-child.left{
+       background-color: orange;
+       color: white;
+       right: 10px;
+       top: 20px;
+       position: absolute;
+     }
+     body{
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+     }
+     #nodes-container{
+       background-color: red;
+       position: relative;
+       width: 100%;
+       min-height: 100vh;
+       margin-top: 20%;
+       display: flex;
+       flex-direction: column;
+       
+       align-items: center;
+     }
+     
+  </style>
+</head>
+<body> 
+    
+  <div id="search">
+    <input type="number" name="number" id="number">
+    <button type="button" id="add">{{winNumber}} +</button>
+  </div>
+  <div id="nodes-container">
+      
+  </div>
+  <script>
+    const numberInput = document.getElementById('number');
+    document.getElementById('add').addEventListener("click",()=>{
+      const number_container = document.createElement('div');
+      const number_container_length = document.querySelectorAll('.number_container').length;
+      number_container.innerText = numberInput.value;
+      if(number_container_length === 0){
+        number_container.className = 'number_container';
+        number_container.classList.add('first');
+
+      
+      }else if(number_container_length > 0){
+        number_container.className = 'number_container';  
+        number_container.classList.add('second-child');
+        if(numberInput.value > '{{winNumber}}'){
+          number_container.classList.add('right');
+
+        }
+        else{
+          number_container.classList.add('left');
+        }
+      }else{
+          number_container.className = 'number_container';
+      }
+      
+      document.getElementById('nodes-container').appendChild(number_container);
+    });
+  </script>
+</body>
+</html>
